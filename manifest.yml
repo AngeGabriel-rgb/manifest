@@ -1,0 +1,52 @@
+# This is a sample file for a manifest.yml manifest backend.
+# Read more about the manifest format here: https://manifest.build/docs
+
+name: ma maison
+
+entities:
+  User:
+    properties:
+      - name
+      - email
+      - { name: phone, type: string }
+      - { name: birthdate, type: date }
+      - { name: avatar, type: image }
+    policies: 
+      read:
+        - access: public
+      create:
+        - access: admin
+      update:
+        - access: admin
+      delete:
+        - access: admin
+
+  House:
+    properties:
+      - title
+      - { name: description, type: richText }
+      - { name: address, type: string }
+      - { name: city, type: string }
+      - { name: price, type: number }
+      - { name: surface, type: number }
+      - { name: rooms, type: number }
+      - { name: bathrooms, type: number }
+      - { name: availableFrom, type: date }
+      - { name: images, type: image }
+      - { name: isFurnished, type: boolean }
+    belongsTo:
+      - User
+    policies:
+      read:
+        - access: public
+
+  Homepage:
+    nameSingular: Home content
+    single: true
+    properties:
+      - title
+      - { name: description, type: richText }
+      - { name: cover, type: image }
+    policies:
+      read:
+        - access: public
